@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: garret-rebagoda-portfolio
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: SITE_URL
+        sync: false

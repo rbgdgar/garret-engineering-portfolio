@@ -15,17 +15,17 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL ?? 'http://localhost:3000'),
   title: 'Garret Rebagoda — Platform & Software Engineer',
-  description: 'Platform, cloud, integration, automation, and practical AI engineering. Featuring the NEXUS local-first AI assistant.',
+  description: 'Platform, cloud, integration, automation, and practical AI engineering. Featuring NEXUS and Golden Leaf AI Company.',
   openGraph: {
     title: 'Garret Rebagoda — Platform & Software Engineer',
-    description: 'Cloud, integration, automation, and practical AI systems—featuring NEXUS.',
+    description: 'Cloud, integration, automation, and practical AI systems—featuring NEXUS and Golden Leaf AI Company.',
     type: 'website',
     images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Garret Rebagoda — Platform & Software Engineer' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Garret Rebagoda — Platform & Software Engineer',
-    description: 'Cloud, integration, automation, and practical AI systems—featuring NEXUS.',
+    description: 'Cloud, integration, automation, and practical AI systems—featuring NEXUS and Golden Leaf AI Company.',
     images: ['/og.png'],
   },
 };

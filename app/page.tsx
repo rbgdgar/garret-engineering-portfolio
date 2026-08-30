@@ -1,5 +1,4 @@
 import {
-  ArrowDown,
   ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
@@ -14,6 +13,7 @@ import {
   GitBranch,
   Gauge,
   Mail,
+  Leaf,
   Network,
   Orbit,
   Server,
@@ -59,41 +59,46 @@ export default function Home() {
           </a>
           <div className="hidden items-center gap-7 text-sm text-muted-foreground md:flex">
             <a href="#nexus" className="transition hover:text-foreground">NEXUS</a>
+            <a href="#golden-leaf" className="transition hover:text-foreground">Golden Leaf AI</a>
             <a href="#work" className="transition hover:text-foreground">Work</a>
             <a href="#skills" className="transition hover:text-foreground">Skills</a>
-            <a href="#about" className="transition hover:text-foreground">About</a>
           </div>
           <a href="#contact" className="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium transition hover:border-accent/50 hover:text-accent">Let&apos;s connect</a>
         </div>
       </nav>
 
-      <section className="relative mx-auto grid min-h-[calc(100vh-74px)] max-w-7xl items-center gap-12 px-5 pb-20 pt-14 sm:px-8 lg:grid-cols-[1.15fr_.85fr] lg:px-12 lg:py-20">
-        <div className="pointer-events-none absolute left-1/2 top-1/4 h-[440px] w-[440px] -translate-x-1/2 rounded-full bg-accent/10 blur-[130px]" />
-        <div className="relative z-10">
-          <SectionLabel>Platform &amp; Software Engineer</SectionLabel>
-          <h1 className="max-w-4xl text-balance text-[clamp(3.55rem,8vw,7.8rem)] font-semibold leading-[.88] tracking-[-0.065em]">I build systems that hold up.</h1>
-          <p className="mt-8 max-w-2xl text-lg leading-8 text-muted-foreground sm:text-xl">Cloud platforms, reliable integrations, delivery automation, and practical AI systems—designed for production, not just the demo.</p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <a href="#nexus" className="group inline-flex items-center gap-3 rounded-full bg-accent px-6 py-3 font-semibold text-accent-foreground transition hover:-translate-y-0.5">Explore NEXUS <ArrowDownRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:translate-y-0.5" /></a>
-            <a href="#work" className="inline-flex items-center gap-3 rounded-full border border-border bg-card/50 px-6 py-3 font-medium transition hover:border-accent/40">Selected work <ArrowUpRight className="h-4 w-4" /></a>
+      <section className="relative mx-auto min-h-[calc(100vh-74px)] max-w-7xl px-5 pb-20 pt-8 sm:px-8 lg:px-12 lg:py-12">
+        <div className="pointer-events-none absolute right-0 top-10 h-[520px] w-[520px] rounded-full bg-accent/10 blur-[150px]" />
+        <div className="relative overflow-hidden rounded-[2rem] border border-border bg-[#071414]/90 shadow-2xl shadow-black/30">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-card/60 px-5 py-3 font-mono text-[10px] uppercase tracking-[.16em] text-muted-foreground">
+            <span className="flex items-center gap-2"><span className="h-2 w-2 animate-pulse rounded-full bg-accent" /> NEXUS // PORTFOLIO INTERFACE</span>
+            <span>Operator: Garret Rebagoda · Session active</span>
           </div>
-          <div className="mt-10 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-            <span className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-accent" /> Open to Platform, DevOps &amp; AI Automation roles</span>
-            <span className="hidden h-4 w-px bg-border sm:block" />
-            <span>Based in the Philippines · Remote-ready</span>
+          <div className="grid min-h-[650px] lg:grid-cols-[210px_minmax(0,1fr)]">
+            <aside className="hidden border-r border-border bg-black/10 p-5 lg:block">
+              <p className="font-mono text-[10px] uppercase tracking-[.2em] text-accent">Command Center</p>
+              <div className="mt-8 space-y-2 text-sm">
+                {['Profile', 'NEXUS', 'Golden Leaf AI', 'Selected work', 'Skills', 'Contact'].map((item, index) => <a key={item} href={index === 0 ? '#about' : index === 1 ? '#nexus' : index === 2 ? '#golden-leaf' : index === 3 ? '#work' : index === 4 ? '#skills' : '#contact'} className={`flex items-center gap-3 rounded-xl px-3 py-2.5 ${index === 1 ? 'border border-accent/25 bg-accent/10 text-accent' : 'text-muted-foreground hover:bg-white/[.03] hover:text-foreground'}`}><span className="font-mono text-[10px] opacity-60">0{index + 1}</span>{item}</a>)}
+              </div>
+              <div className="mt-10 border-t border-border pt-5 font-mono text-[9px] uppercase leading-6 tracking-[.12em] text-muted-foreground"><p>System: operational</p><p>Mode: recruiter view</p><p>Billing: zero-first</p></div>
+            </aside>
+            <div className="p-6 sm:p-10 lg:p-12">
+              <div className="grid gap-10 xl:grid-cols-[1.15fr_.85fr] xl:items-center">
+                <div>
+                  <SectionLabel>Platform &amp; Software Engineer</SectionLabel>
+                  <h1 className="max-w-4xl text-balance text-[clamp(3.3rem,7vw,6.8rem)] font-semibold leading-[.9] tracking-[-0.06em]">Systems thinking.<br /><span className="text-accent">Production intent.</span></h1>
+                  <p className="mt-7 max-w-2xl text-lg leading-8 text-muted-foreground">I build cloud platforms, reliable integrations, delivery automation, and practical AI systems—with the guardrails to operate them responsibly.</p>
+                  <div className="mt-9 flex flex-wrap gap-3"><a href="#nexus" className="group inline-flex items-center gap-3 rounded-xl bg-accent px-5 py-3 font-semibold text-accent-foreground transition hover:-translate-y-0.5">Open NEXUS case study <ArrowDownRight className="h-4 w-4" /></a><a href="#golden-leaf" className="inline-flex items-center gap-3 rounded-xl border border-border bg-white/[.03] px-5 py-3 font-medium transition hover:border-accent/40">Golden Leaf AI <ArrowUpRight className="h-4 w-4" /></a></div>
+                </div>
+                <div className="space-y-3 font-mono text-xs">
+                  <div className="flex items-center justify-between rounded-2xl border border-accent/25 bg-accent/[.06] p-4"><span className="flex items-center gap-3 text-accent"><Orbit className="h-5 w-5" /> NEXUS</span><span className="text-[9px] uppercase tracking-[.14em] text-muted-foreground">Active build</span></div>
+                  <div className="grid grid-cols-2 gap-3"><div className="rounded-2xl border border-border bg-white/[.025] p-4"><Database className="mb-8 h-5 w-5 text-accent" /><strong className="block text-foreground">Durable context</strong><span className="mt-1 block text-[10px] text-muted-foreground">SQLite · APIs · memory</span></div><div className="rounded-2xl border border-border bg-white/[.025] p-4"><ShieldCheck className="mb-8 h-5 w-5 text-accent" /><strong className="block text-foreground">Bounded actions</strong><span className="mt-1 block text-[10px] text-muted-foreground">Allow-lists · approvals</span></div></div>
+                  <div className="rounded-2xl border border-border bg-black/20 p-4 leading-6 text-muted-foreground"><p><span className="text-accent">$</span> load_operator_profile</p><p><span className="text-accent">✓</span> platform + cloud + integration</p><p><span className="text-accent">✓</span> automation + responsible AI</p><p className="animate-pulse"><span className="text-accent">_</span> ready for collaboration</p></div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-
-        <aside className="relative z-10 overflow-hidden rounded-[2rem] border border-border bg-card/75 p-5 shadow-2xl shadow-black/25 backdrop-blur sm:p-7">
-          <div className="mb-7 flex items-center justify-between border-b border-border pb-5"><div className="flex gap-2"><span className="h-2.5 w-2.5 rounded-full bg-[#ff6b5e]" /><span className="h-2.5 w-2.5 rounded-full bg-[#f5c451]" /><span className="h-2.5 w-2.5 rounded-full bg-accent" /></div><span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">featured / 01</span></div>
-          <div className="rounded-2xl border border-accent/20 bg-accent/[.06] p-5">
-            <div className="mb-10 flex items-start justify-between"><span className="font-mono text-xs text-accent">LOCAL-FIRST AI SYSTEM</span><span className="flex items-center gap-2 font-mono text-[10px] text-muted-foreground"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" /> IN ACTIVE DEVELOPMENT</span></div>
-            <h2 className="text-5xl font-semibold tracking-[-0.05em]">NEXUS</h2>
-            <p className="mt-4 max-w-sm leading-7 text-muted-foreground">A full-stack assistant exploring local models, durable memory, bounded tools, agent workflows, and production-grade guardrails.</p>
-            <div className="mt-8 grid grid-cols-2 gap-3 font-mono text-[11px] text-muted-foreground sm:grid-cols-4">{['React / Vite', 'FastAPI', 'Ollama', 'SQLite'].map((item) => <span key={item} className="border-t border-border pt-3">{item}</span>)}</div>
-          </div>
-          <div className="mt-5 flex items-center justify-between text-sm text-muted-foreground"><span>Design · Build · Harden · Operate</span><ArrowDown className="h-4 w-4 text-accent" /></div>
-        </aside>
       </section>
 
       <section id="about" className="border-y border-border bg-card/35">
@@ -141,18 +146,42 @@ export default function Home() {
         <p className="mt-4 text-right font-mono text-[10px] uppercase tracking-[.12em] text-muted-foreground">Roadmap reflects current project direction; delivery remains milestone-gated.</p>
       </section>
 
+      <section id="golden-leaf" className="border-y border-border bg-[#0a1713]">
+        <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
+          <div className="grid gap-10 lg:grid-cols-[.82fr_1.18fr] lg:items-stretch">
+            <div className="flex flex-col justify-between rounded-[2rem] border border-[#c8a94f]/25 bg-[linear-gradient(145deg,rgba(200,169,79,.09),rgba(6,22,18,.9))] p-7 sm:p-10">
+              <div>
+                <div className="flex items-center justify-between"><span className="grid h-14 w-14 place-items-center rounded-2xl border border-[#d2b85c]/30 bg-[#d2b85c]/10 text-[#dfc96f]"><Leaf className="h-7 w-7" /></span><span className="font-mono text-[10px] uppercase tracking-[.18em] text-[#dfc96f]">Company node · 02</span></div>
+                <h2 className="mt-14 text-balance text-5xl font-semibold leading-[.95] tracking-[-0.05em] sm:text-7xl">Golden Leaf<br /><span className="text-[#dfc96f]">AI Company</span></h2>
+                <p className="mt-7 max-w-xl text-lg leading-8 text-muted-foreground">Garret&apos;s AI company, now integrated into this portfolio as a distinct venture alongside NEXUS and his platform engineering work.</p>
+              </div>
+              <div className="mt-12 flex flex-wrap gap-2"><Placeholder>Company website — add URL</Placeholder><Placeholder>Logo asset — add when ready</Placeholder></div>
+            </div>
+
+            <div className="overflow-hidden rounded-[2rem] border border-border bg-card/55">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-6 py-4 font-mono text-[10px] uppercase tracking-[.16em] text-muted-foreground"><span>venture_profile.json</span><span className="flex items-center gap-2 text-[#dfc96f]"><span className="h-1.5 w-1.5 rounded-full bg-[#dfc96f]" /> Public profile in progress</span></div>
+              <div className="grid gap-px bg-border sm:grid-cols-2">
+                <div className="bg-background/80 p-6 sm:p-8"><span className="font-mono text-[10px] uppercase tracking-[.16em] text-accent">Verified now</span><ul className="mt-7 space-y-4 text-sm leading-6 text-muted-foreground"><li className="flex gap-3"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" /> Company name: Golden Leaf AI Company</li><li className="flex gap-3"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" /> Integrated with Garret&apos;s engineering portfolio</li><li className="flex gap-3"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" /> Positioned separately from the NEXUS project</li></ul></div>
+                <div className="bg-background/80 p-6 sm:p-8"><span className="font-mono text-[10px] uppercase tracking-[.16em] text-[#dfc96f]">Add before launch</span><ul className="mt-7 space-y-4 text-sm leading-6 text-muted-foreground"><li>01 · One-sentence company mission</li><li>02 · Confirmed products or services</li><li>03 · Public website and contact</li><li>04 · Logo, screenshots, and proof</li></ul></div>
+              </div>
+              <div className="border-t border-border p-6 sm:p-8"><h3 className="text-xl font-semibold">No invented company claims.</h3><p className="mt-3 max-w-2xl leading-7 text-muted-foreground">The section is deliberately production-ready in structure but conservative in content. It can grow into a full company case study as verified details become public.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="work" className="border-y border-border bg-card/30">
         <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
           <div className="mb-16 max-w-3xl"><SectionLabel>Selected work</SectionLabel><h2 className="text-balance text-4xl font-semibold tracking-[-0.04em] sm:text-6xl">Architecture shaped by real operational constraints.</h2><p className="mt-6 text-lg leading-8 text-muted-foreground">Sanitized case studies protect client and employer details. No private names, credentials, production data, or unverified metrics are shown.</p></div>
           <div className="space-y-6">
             <article className="case-card">
-              <div className="case-number">02</div><div className="case-main"><div className="case-icon"><Cloud /></div><h3>Scalable AWS production platform</h3><p>Modernizing the edge, traffic, data, and operations path for a growing multi-tenant application—while strengthening security and day-two reliability.</p><div className="case-flow"><span>Users</span><ArrowRight /><span>CloudFront / WAF</span><ArrowRight /><span>ALB</span><ArrowRight /><span>Application</span><ArrowRight /><span>RDS · DynamoDB · S3</span></div></div><div className="case-outcomes"><span>Architecture &amp; migration</span><span>IAM &amp; security hardening</span><span>Monitoring &amp; automation</span><span>Reliability under growth</span></div>
+              <div className="case-number">03</div><div className="case-main"><div className="case-icon"><Cloud /></div><h3>Scalable AWS production platform</h3><p>Modernizing the edge, traffic, data, and operations path for a growing multi-tenant application—while strengthening security and day-two reliability.</p><div className="case-flow"><span>Users</span><ArrowRight /><span>CloudFront / WAF</span><ArrowRight /><span>ALB</span><ArrowRight /><span>Application</span><ArrowRight /><span>RDS · DynamoDB · S3</span></div></div><div className="case-outcomes"><span>Architecture &amp; migration</span><span>IAM &amp; security hardening</span><span>Monitoring &amp; automation</span><span>Reliability under growth</span></div>
             </article>
             <article className="case-card">
-              <div className="case-number">03</div><div className="case-main"><div className="case-icon"><Workflow /></div><h3>Enterprise integration architecture</h3><p>Designing dependable flows between procurement, HRIS, finance, and downstream business systems using Coupa/Workday-style integration concepts.</p><div className="case-flow"><span>Source systems</span><ArrowRight /><span>API / middleware</span><ArrowRight /><span>Validation &amp; mapping</span><ArrowRight /><span>Enterprise targets</span></div><p className="mt-5 font-mono text-[10px] uppercase tracking-[.12em] text-muted-foreground">Representative sanitized pattern · client-specific details intentionally withheld</p></div><div className="case-outcomes"><span>REST / SOAP / batch patterns</span><span>Mapping &amp; validation</span><span>Idempotency &amp; recovery</span><span>Operational traceability</span></div>
+              <div className="case-number">04</div><div className="case-main"><div className="case-icon"><Workflow /></div><h3>Enterprise integration architecture</h3><p>Designing dependable flows between procurement, HRIS, finance, and downstream business systems using Coupa/Workday-style integration concepts.</p><div className="case-flow"><span>Source systems</span><ArrowRight /><span>API / middleware</span><ArrowRight /><span>Validation &amp; mapping</span><ArrowRight /><span>Enterprise targets</span></div><p className="mt-5 font-mono text-[10px] uppercase tracking-[.12em] text-muted-foreground">Representative sanitized pattern · client-specific details intentionally withheld</p></div><div className="case-outcomes"><span>REST / SOAP / batch patterns</span><span>Mapping &amp; validation</span><span>Idempotency &amp; recovery</span><span>Operational traceability</span></div>
             </article>
             <article className="case-card">
-              <div className="case-number">04</div><div className="case-main"><div className="case-icon"><Container /></div><h3>Kubernetes &amp; DevOps platform</h3><p>Building a repeatable path from source control to observable workloads, with consistent environments, automated delivery, and controlled change.</p><div className="case-flow"><span>Commit</span><ArrowRight /><span>Quality gates</span><ArrowRight /><span>Container</span><ArrowRight /><span>Kubernetes</span><ArrowRight /><span>Observe</span></div></div><div className="case-outcomes"><span>CI/CD pipelines</span><span>Containers &amp; orchestration</span><span>Infrastructure as Code</span><span>Logs, metrics &amp; health</span></div>
+              <div className="case-number">05</div><div className="case-main"><div className="case-icon"><Container /></div><h3>Kubernetes &amp; DevOps platform</h3><p>Building a repeatable path from source control to observable workloads, with consistent environments, automated delivery, and controlled change.</p><div className="case-flow"><span>Commit</span><ArrowRight /><span>Quality gates</span><ArrowRight /><span>Container</span><ArrowRight /><span>Kubernetes</span><ArrowRight /><span>Observe</span></div></div><div className="case-outcomes"><span>CI/CD pipelines</span><span>Containers &amp; orchestration</span><span>Infrastructure as Code</span><span>Logs, metrics &amp; health</span></div>
             </article>
           </div>
         </div>
