@@ -1,7 +1,8 @@
-import { cp, mkdir, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 const sourceUrl = process.env.STATIC_EXPORT_SOURCE ?? "http://127.0.0.1:8787/";
+const publicUrl = process.env.STATIC_EXPORT_PUBLIC_URL ?? "https://rbgdgar.github.io/";
 const outputDirectory = resolve(process.argv[2] ?? "static-export");
 const clientDirectory = resolve("dist/client");
 
@@ -10,7 +11,9 @@ if (!response.ok) {
   throw new Error(`Unable to render ${sourceUrl}: ${response.status} ${response.statusText}`);
 }
 
-const html = await response.text();
+const sourceOrigin = new URL(sourceUrl).origin;
+const publicOrigin = new URL(publicUrl).origin;
+const html = (await response.text()).replaceAll(sourceOrigin, publicOrigin);
 const requiredContent = [
   "garret.rebagoda@gmail.com",
   "https://www.linkedin.com/in/garretrebagoda/",
@@ -24,8 +27,12 @@ for (const value of requiredContent) {
   }
 }
 
-await rm(outputDirectory, { recursive: true, force: true });
 await mkdir(outputDirectory, { recursive: true });
+for (const entry of await readdir(outputDirectory)) {
+  if (entry !== ".git") {
+    await rm(resolve(outputDirectory, entry), { recursive: true, force: true });
+  }
+}
 await cp(clientDirectory, outputDirectory, { recursive: true });
 for (const buildMetadata of [
   ".vite",

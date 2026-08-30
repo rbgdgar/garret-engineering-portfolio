@@ -1,6 +1,6 @@
 # Portfolio portability guide
 
-This project is intentionally self-contained. The complete website, content, social image, resume placeholder, dependencies, and deployment configuration live in this folder.
+This project is intentionally self-contained. The complete website, content, social image, downloadable resume, dependencies, and deployment configuration live in this folder.
 
 ## Preserve the original version
 
@@ -28,7 +28,7 @@ Free web services can sleep after inactivity and may take about a minute to wake
 - Render: use `render.yaml` from a connected Git repository.
 - Docker-capable host: build the included `Dockerfile`, expose the supplied `PORT`, and set `SITE_URL`.
 - OpenAI Sites / Cloudflare-compatible runtime: use the existing `npm run build` output and `.openai/hosting.json`.
-- Static host: migrate the page content and theme into a static Vite/Astro entry point; no database or server-side application state is used by this portfolio.
+- Static host: after a production build is running locally on port 8787, run `npm run export:static -- <output-directory>`. Set `STATIC_EXPORT_PUBLIC_URL` when targeting an origin other than `https://rbgdgar.github.io/`. The generated directory can be published directly to GitHub Pages or another static host; no database or server-side application state is used by this portfolio.
 
 ## Before a public launch
 
