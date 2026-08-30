@@ -27,6 +27,15 @@ for (const value of requiredContent) {
 await rm(outputDirectory, { recursive: true, force: true });
 await mkdir(outputDirectory, { recursive: true });
 await cp(clientDirectory, outputDirectory, { recursive: true });
+for (const buildMetadata of [
+  ".vite",
+  ".wrangler",
+  "_headers",
+  ".assetsignore",
+  "vinext-client-entry-manifest.json",
+]) {
+  await rm(resolve(outputDirectory, buildMetadata), { recursive: true, force: true });
+}
 await writeFile(resolve(outputDirectory, "index.html"), html, "utf8");
 await writeFile(resolve(outputDirectory, ".nojekyll"), "", "utf8");
 
