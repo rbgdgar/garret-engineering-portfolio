@@ -21,6 +21,7 @@ import {
   TerminalSquare,
   Workflow,
 } from 'lucide-react';
+import Image from 'next/image';
 
 const skillGroups = [
   { name: 'Cloud', icon: Cloud, items: ['AWS', 'Cloud architecture', 'IAM & security', 'Managed services'] },
@@ -207,12 +208,12 @@ export default function Home() {
 
       <section id="contact" className="border-t border-border bg-accent text-accent-foreground">
         <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-          <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end"><div><p className="mb-5 font-mono text-[11px] uppercase tracking-[.22em] opacity-70">Ready to build something dependable?</p><h2 className="max-w-4xl text-balance text-5xl font-semibold leading-[.95] tracking-[-0.055em] sm:text-7xl">Let&apos;s turn complexity into a system that works.</h2></div><a href="mailto:your.email@example.com" className="group flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-accent-foreground text-accent transition hover:scale-105" aria-label="Email Garret — placeholder address"><ArrowUpRight className="h-7 w-7 transition group-hover:translate-x-1 group-hover:-translate-y-1" /></a></div>
+          <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end"><div><p className="mb-5 font-mono text-[11px] uppercase tracking-[.22em] opacity-70">Ready to build something dependable?</p><h2 className="max-w-4xl text-balance text-5xl font-semibold leading-[.95] tracking-[-0.055em] sm:text-7xl">Let&apos;s turn complexity into a system that works.</h2></div><a href="mailto:garret.rebagoda@gmail.com" className="group flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-accent-foreground text-accent transition hover:scale-105" aria-label="Email Garret Rebagoda"><ArrowUpRight className="h-7 w-7 transition group-hover:translate-x-1 group-hover:-translate-y-1" /></a></div>
           <div className="mt-16 grid gap-4 border-t border-accent-foreground/25 pt-8 sm:grid-cols-2 lg:grid-cols-4">
-            <a href="mailto:your.email@example.com" className="contact-link"><span><Mail /> Email</span><Placeholder>replace address</Placeholder></a>
-            <a href="#contact" className="contact-link"><span><Network /> LinkedIn</span><Placeholder>add profile URL</Placeholder></a>
-            <a href="#contact" className="contact-link"><span><Code2 /> GitHub</span><Placeholder>add profile URL</Placeholder></a>
-            <a href="/garret-rebagoda-resume-placeholder.txt" download className="contact-link"><span><Download /> Resume</span><Placeholder>replace PDF</Placeholder></a>
+            <a href="mailto:garret.rebagoda@gmail.com" className="contact-link"><span><Mail /> Email</span><span className="font-mono text-[10px] opacity-70">garret.rebagoda@gmail.com</span></a>
+            <a href="https://www.linkedin.com/in/garretrebagoda/" target="_blank" rel="noreferrer" className="contact-link"><span><Image src="/linkedin-in.png" width={22} height={22} alt="" className="rounded-[3px] object-contain" /> LinkedIn</span><ArrowUpRight className="opacity-70" /></a>
+            <a href="https://github.com/rbgdgar" target="_blank" rel="noreferrer" className="contact-link"><span><Code2 /> GitHub</span><ArrowUpRight className="opacity-70" /></a>
+            <a href="/Garret-Rebagoda-CV.pdf" download="Garret-Rebagoda-CV.pdf" className="contact-link"><span><Download /> Resume</span><span className="font-mono text-[10px] opacity-70">Download PDF</span></a>
           </div>
         </div>
       </section>
