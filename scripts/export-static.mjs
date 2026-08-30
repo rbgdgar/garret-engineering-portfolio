@@ -13,7 +13,9 @@ if (!response.ok) {
 
 const sourceOrigin = new URL(sourceUrl).origin;
 const publicOrigin = new URL(publicUrl).origin;
-const html = (await response.text()).replaceAll(sourceOrigin, publicOrigin);
+const html = (await response.text())
+  .replaceAll(sourceOrigin, publicOrigin)
+  .replaceAll("http://localhost:3000", publicOrigin);
 const requiredContent = [
   "garret.rebagoda@gmail.com",
   "https://www.linkedin.com/in/garretrebagoda/",
