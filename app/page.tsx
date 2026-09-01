@@ -24,7 +24,7 @@ import {
 import Image from 'next/image';
 
 const skillGroups = [
-  { name: 'Cloud', icon: Cloud, items: ['AWS', 'Cloud architecture', 'IAM & security', 'Managed services'] },
+  { name: 'Cloud', icon: Cloud, items: ['AWS', 'Microsoft Azure', 'Google Cloud', 'Oracle Cloud', 'Multi-cloud architecture', 'IAM & security', 'Managed services', 'Cost-aware design'] },
   { name: 'Platform', icon: Blocks, items: ['Kubernetes', 'Linux', 'Service reliability', 'Platform operations'] },
   { name: 'Backend', icon: Braces, items: ['Python', 'FastAPI', 'REST APIs', 'Node.js', 'C#'] },
   { name: 'Frontend', icon: Code2, items: ['React', 'Vite', 'TypeScript', 'Responsive UI'] },
@@ -32,6 +32,13 @@ const skillGroups = [
   { name: 'Data', icon: Database, items: ['PostgreSQL', 'SQLite', 'Data mapping', 'Schema design'] },
   { name: 'AI systems', icon: Orbit, items: ['Ollama', 'Local LLMs', 'MCP direction', 'Bounded agents'] },
   { name: 'Observability', icon: Gauge, items: ['Metrics', 'Logs', 'Health checks', 'Operational feedback'] },
+];
+
+const cloudProviders = [
+  { name: 'AWS', services: 'CloudFront / WAF · ALB · ECS / EKS / EC2 · RDS / DynamoDB / S3', context: 'Production platform foundation' },
+  { name: 'Microsoft Azure', services: 'Front Door / WAF · App Gateway · AKS / App Service / VMs · Azure SQL / Cosmos DB / Blob', context: 'Comparable enterprise cloud pattern' },
+  { name: 'Google Cloud', services: 'Cloud CDN / Armor · Cloud Load Balancing · GKE / Cloud Run / Compute Engine · Cloud SQL / Firestore / Cloud Storage', context: 'Comparable cloud-native pattern' },
+  { name: 'Oracle Cloud', services: 'OCI CDN / WAF · OCI Load Balancer · OKE / Compute · Autonomous Database / Object Storage', context: 'Comparable enterprise platform pattern' },
 ];
 
 const principles = [
@@ -176,7 +183,7 @@ export default function Home() {
           <div className="mb-16 max-w-3xl"><SectionLabel>Selected work</SectionLabel><h2 className="text-balance text-4xl font-semibold tracking-[-0.04em] sm:text-6xl">Architecture shaped by real operational constraints.</h2><p className="mt-6 text-lg leading-8 text-muted-foreground">Sanitized case studies protect client and employer details. No private names, credentials, production data, or unverified metrics are shown.</p></div>
           <div className="space-y-6">
             <article className="case-card">
-              <div className="case-number">03</div><div className="case-main"><div className="case-icon"><Cloud /></div><h3>Scalable AWS production platform</h3><p>Modernizing the edge, traffic, data, and operations path for a growing multi-tenant application—while strengthening security and day-two reliability.</p><div className="case-flow"><span>Users</span><ArrowRight /><span>CloudFront / WAF</span><ArrowRight /><span>ALB</span><ArrowRight /><span>Application</span><ArrowRight /><span>RDS · DynamoDB · S3</span></div></div><div className="case-outcomes"><span>Architecture &amp; migration</span><span>IAM &amp; security hardening</span><span>Monitoring &amp; automation</span><span>Reliability under growth</span></div>
+              <div className="case-number">03</div><div className="case-main"><div className="case-icon"><Cloud /></div><h3>Scalable multi-cloud production platforms</h3><p>Grounded in AWS production platform work, with equivalent architecture patterns mapped across Microsoft Azure, Google Cloud, and Oracle Cloud. The focus stays on secure traffic management, dependable application delivery, managed data, observability, and day-two operations—not provider lock-in.</p><div className="case-flow"><span>Users</span><ArrowRight /><span>Edge &amp; security</span><ArrowRight /><span>Load balancing</span><ArrowRight /><span>Application runtime</span><ArrowRight /><span>Managed data &amp; storage</span></div><div className="mt-7 grid gap-3 md:grid-cols-2">{cloudProviders.map(provider => <div key={provider.name} className="rounded-2xl border border-border bg-card/55 p-4"><div className="flex items-center justify-between gap-3"><strong className="text-sm text-foreground">{provider.name}</strong><span className="text-right font-mono text-[8px] uppercase tracking-[.1em] text-accent">{provider.context}</span></div><p className="mt-3 text-xs leading-5 text-muted-foreground">{provider.services}</p></div>)}</div><p className="mt-5 font-mono text-[9px] uppercase tracking-[.1em] text-muted-foreground">Provider-aware reference patterns · service selection varies by workload, constraints, and verified hands-on scope</p></div><div className="case-outcomes"><span>Multi-cloud architecture &amp; migration</span><span>IAM &amp; security hardening</span><span>Monitoring, automation &amp; cost awareness</span><span>Reliability &amp; portability</span></div>
             </article>
             <article className="case-card">
               <div className="case-number">04</div><div className="case-main"><div className="case-icon"><Workflow /></div><h3>Enterprise integration architecture</h3><p>Designing dependable flows between procurement, HRIS, finance, and downstream business systems using Coupa/Workday-style integration concepts.</p><div className="case-flow"><span>Source systems</span><ArrowRight /><span>API / middleware</span><ArrowRight /><span>Validation &amp; mapping</span><ArrowRight /><span>Enterprise targets</span></div><p className="mt-5 font-mono text-[10px] uppercase tracking-[.12em] text-muted-foreground">Representative sanitized pattern · client-specific details intentionally withheld</p></div><div className="case-outcomes"><span>REST / SOAP / batch patterns</span><span>Mapping &amp; validation</span><span>Idempotency &amp; recovery</span><span>Operational traceability</span></div>
