@@ -24,13 +24,13 @@ import {
 import Image from 'next/image';
 
 const skillGroups = [
-  { name: 'Cloud', icon: Cloud, items: ['AWS', 'Microsoft Azure', 'Google Cloud', 'Oracle Cloud', 'Multi-cloud architecture', 'IAM & security', 'Managed services', 'Cost-aware design'] },
+  { name: 'Cloud', icon: Cloud, items: ['AWS', 'Microsoft Azure', 'Google Cloud', 'Oracle Cloud', 'Render', 'Multi-cloud architecture', 'IAM & security', 'Cost-aware design'] },
   { name: 'Platform', icon: Blocks, items: ['Kubernetes', 'Linux', 'Service reliability', 'Platform operations'] },
   { name: 'Backend', icon: Braces, items: ['Python', 'FastAPI', 'REST APIs', 'Node.js', 'C#'] },
   { name: 'Frontend', icon: Code2, items: ['React', 'Vite', 'TypeScript', 'Responsive UI'] },
   { name: 'DevOps', icon: GitBranch, items: ['CI/CD', 'Docker', 'Infrastructure as Code', 'Git workflows'] },
-  { name: 'Data', icon: Database, items: ['PostgreSQL', 'SQLite', 'Data mapping', 'Schema design'] },
-  { name: 'AI systems', icon: Orbit, items: ['Ollama', 'Local LLMs', 'MCP direction', 'Bounded agents'] },
+  { name: 'Data', icon: Database, items: ['PostgreSQL', 'Neon / PostgreSQL', 'SQLite', 'Data mapping', 'Schema design'] },
+  { name: 'AI systems', icon: Orbit, items: ['Ollama', 'Gemini 3.7 Flash', 'OpenAI-compatible APIs', 'MCP & bounded agents'] },
   { name: 'Observability', icon: Gauge, items: ['Metrics', 'Logs', 'Health checks', 'Operational feedback'] },
 ];
 
@@ -122,7 +122,7 @@ export default function Home() {
       <section id="nexus" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
         <div className="mb-14 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div><SectionLabel>Featured case study · 01</SectionLabel><h2 className="text-6xl font-semibold tracking-[-0.06em] sm:text-8xl">NEXUS</h2></div>
-          <div className="max-w-xl"><p className="text-xl leading-8 text-muted-foreground">A local-first AI assistant built to explore the hard parts of applied AI: orchestration, durable context, bounded execution, integrations, and responsible operations.</p><div className="mt-5 flex flex-wrap gap-2"><Placeholder>Live demo URL — add when ready</Placeholder><Placeholder>Public repository — confirm link</Placeholder></div></div>
+          <div className="max-w-xl"><p className="text-xl leading-8 text-muted-foreground">A local-first AI assistant built to explore the hard parts of applied AI: orchestration, durable context, bounded execution, integrations, and responsible operations.</p><div className="mt-5 flex flex-wrap gap-2"><a href="https://nexus-command-center-r3h8.onrender.com/" target="_blank" rel="noreferrer" className="inline-flex rounded-full border border-accent/40 bg-accent/[.08] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-accent transition hover:bg-accent/15">Live demo ↗</a><a href="https://github.com/rbgdgar/nexus-command-center" target="_blank" rel="noreferrer" className="inline-flex rounded-full border border-border bg-white/[.03] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground transition hover:border-accent/40 hover:text-accent">Repository ↗</a></div></div>
         </div>
 
         <div className="overflow-hidden rounded-[2rem] border border-border bg-card/65">
@@ -134,7 +134,7 @@ export default function Home() {
                 <span className="arch-line" />
                 <div className="arch-row"><span className="arch-icon"><Server /></span><div><strong>Application &amp; API layer</strong><small>Python · FastAPI · REST APIs · auth boundaries</small></div></div>
                 <span className="arch-line" />
-                <div className="arch-row"><span className="arch-icon"><Orbit /></span><div><strong>Intelligence &amp; orchestration</strong><small>Ollama · local LLMs · providers · MCP / agent direction</small></div></div>
+                <div className="arch-row"><span className="arch-icon"><Orbit /></span><div><strong>Intelligence &amp; orchestration</strong><small>Gemini 3.7 Flash · Ollama · OpenAI-compatible APIs · MCP / agents</small></div></div>
                 <span className="arch-line" />
                 <div className="grid gap-3 sm:grid-cols-2"><div className="arch-row"><span className="arch-icon"><Database /></span><div><strong>Durable state</strong><small>SQLite conversation memory</small></div></div><div className="arch-row"><span className="arch-icon"><TerminalSquare /></span><div><strong>Bounded tools</strong><small>System · files · Git · Docker</small></div></div></div>
               </div>
@@ -149,7 +149,7 @@ export default function Home() {
         </div>
 
         <div className="mt-8 grid gap-4 lg:grid-cols-4">
-          {[['01', 'Foundation', 'React/Vite, FastAPI, SQLite, and local Ollama models.'], ['02', 'Operational depth', 'Observability, deployment, provider routing, media, and PWA delivery.'], ['03', 'Bounded agents', 'MCP connectivity, specialized workflows, outbound runner, and approval-gated tools.'], ['NEXT', 'Structured discovery', 'Search and news adapters, then deeper agentic workflows with the same safety model.']].map(([step, title, body], index) => <div key={title} className={`rounded-2xl border p-6 ${index === 3 ? 'border-accent/40 bg-accent/[.07]' : 'border-border bg-card/45'}`}><span className="font-mono text-[10px] tracking-[.18em] text-accent">{step}</span><h3 className="mt-8 text-lg font-semibold">{title}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{body}</p></div>)}
+          {[['01', 'Foundation', 'React/Vite, FastAPI, SQLite/PostgreSQL, and multi-model provider routing.'], ['02', 'Operational depth', 'Observability, deployment, provider routing, media, and PWA delivery.'], ['03', 'Bounded agents', 'MCP connectivity, specialized workflows, outbound runner, and approval-gated tools.'], ['NEXT', 'Structured discovery', 'Search and news adapters, then deeper agentic workflows with the same safety model.']].map(([step, title, body], index) => <div key={title} className={`rounded-2xl border p-6 ${index === 3 ? 'border-accent/40 bg-accent/[.07]' : 'border-border bg-card/45'}`}><span className="font-mono text-[10px] tracking-[.18em] text-accent">{step}</span><h3 className="mt-8 text-lg font-semibold">{title}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{body}</p></div>)}
         </div>
         <p className="mt-4 text-right font-mono text-[10px] uppercase tracking-[.12em] text-muted-foreground">Roadmap reflects current project direction; delivery remains milestone-gated.</p>
       </section>
