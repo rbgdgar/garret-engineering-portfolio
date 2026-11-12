@@ -1,45 +1,47 @@
-# Portfolio design system: GR-1 Datasheet
+# Portfolio design system: Dark product-launch
 
-The portfolio documents Garret like a precision part: a component datasheet. White sheets sit on a grey desk; each section is a sheet with a header strip naming the part (GR-1) and the section. All values live in `app/globals.css` (`:root`).
+A bold, dark, modern portfolio in the vein of Linear, Vercel, and Raycast (direction pinned by the user on 2026-11-12). Near-black ground, crisp white Geist type, and one indigo-to-cyan light that marks the product and the primary moments. The real NEXUS interface is the hero image. Source of truth: `app/globals.css` (`:root`).
 
-## World
-
-- **Sheets**: `section.sheet` on `--paper`, separated by desk gaps, with a 2px ink rule under a `sheet-head` (part number, section title in condensed caps, "Garret Rebagoda · Datasheet").
-- **Part number**: GR-1 in condensed 900 weight, ultramarine. Used in the header badge, overview title, OG image, and favicon.
-- **Figures and tables** carry numbered datasheet captions ("Figure 1.", "Table 3."). Tables use a 2px ink top rule, tinted head row, hairline rows, tabular numerals.
-- **Signal chains**: ruled boxes joined by ultramarine traces with arrowheads (`.chain`, `.stage`).
-- **Signature**: hovering a block in the NEXUS block diagram lights its traces and its note (pure CSS `:has()`); hovering or focusing a pin-table row lights its pin on the DIP-8 drawing. Traces draw once on load.
-
-## Colour
-
-Restrained: ink on paper, with one signal colour that does every job colour does.
+## Colors
 
 | Token | Use |
 | --- | --- |
-| `--signal` / `--signal-ink` | Part number, primary buttons, links, traces, current revision row, highlights |
-| `--ink`, `--ink-2`, `--ink-3` | Text ranks |
-| `--rule`, `--rule-strong`, `--tint` | Hairlines, frames, table heads |
-| `--desk`, `--paper` | Page ground, sheets |
+| `--bg`, `--bg-raised`, `--surface` | Page ground, cards, bento tiles |
+| `--line`, `--line-strong` | Hairlines and borders |
+| `--ink`, `--ink-2`, `--ink-3` | Text ranks; the hero's second line uses `--ink-3` |
+| `--indigo`, `--cyan`, `--accent`, `--accent-soft` | Glows, live-demo button, architecture wires, flow connectors, latest release |
+| `--ok`, `--warn`, `--danger` | Operating-mode pills only |
 
-Light only, by design: a datasheet is a printed document read in daylight.
+Dark only, by design.
 
-## Type
+## Typography
 
-Archivo variable (self-hosted by `next/font`) on two width settings: `wdth 100` for reading, `--narrow` (`wdth 75`) for headings, labels, table heads, part numbers, and diagram text. Prose is held to a 65ch measure (`--measure`).
+Geist (UI and display) and Geist Mono (tech strip, versions, stack line), self-hosted by `next/font`. Display runs 700 with -0.035 to -0.05em tracking; the NEXUS title is the one place type takes the gradient.
+
+## Components
+
+- **Nav**: sticky, translucent, blurred; GR gradient mark, section links, white "Get in touch" pill.
+- **Buttons**: pill-shaped; light (white fill), ghost (hairline), accent (indigo with glow); text links for LinkedIn and GitHub.
+- **Hero**: centred two-tone headline, sub, actions, availability pill with a pulsing dot, and the NEXUS screenshot tilted back in perspective, fading into the page.
+- **Tech strip**: mono list between hairlines.
+- **Bento**: six-column grid of tiles (architecture SVG with animated dashed wires, operating modes with status pills, Operations Matrix screenshot bleeding off the edge, model-routing chips, stack).
+- **Case card**: title, body, gradient-connected flow, check-marked outcomes, provider table.
+- **Toolkit**: hairline grid of eight groups. **Principles**: four columns under top rules. **Timeline**: release cards, latest lit with the accent.
+- **CTA**: large rounded panel with glow, headline, and contact actions.
 
 ## Shape and motion
 
-Square corners (2px buttons, 0 on sheets), single soft sheet shadow, no gradients, glass, or glow. The only motion is the trace draw-on and 160ms state transitions; all of it collapses under `prefers-reduced-motion`.
+Radii 14px (tiles, cards), 24px (CTA), 999px (buttons, pills, chips). Motion: hero shot settles from a steeper tilt, architecture wires flow, the availability dot pulses, buttons lift 1px on hover; all collapse under `prefers-reduced-motion`.
 
 ## Content rules
 
 - Sanitized work stays sanitized: no client or employer names, credentials, production data, or unverified metrics.
-- No invented specs: tables hold real facts (operating modes, providers, toolkit, releases), never fabricated numbers.
+- Facts only: providers, operating modes, toolkit, and releases come from the NEXUS repo and the CV.
 - Golden Leaf AI is off the site until a mission, website, and logo exist.
 
 ## Assets
 
-- `public/work/nexus-thread.webp`, `public/work/nexus-ops-dark.webp`: real captures of the redesigned NEXUS (V2.35 code plus the card-catalog redesign), taken from a local run at 1440×900 @2x and converted to WebP.
-- `public/og.png`: rendered from an HTML datasheet layout at 1200×630.
-- `public/favicon.svg`: GR monogram on the signal colour.
-- Images use `next/image` with `unoptimized`, because the site is a static export to GitHub Pages with no image optimizer.
+- `public/work/nexus-thread.webp`, `nexus-ops.webp`: real captures of the redesigned NEXUS (dark theme) at 1440×900 @2x, converted to WebP.
+- `public/og.png`: rendered from an HTML layout at 1200×630.
+- `public/favicon.svg`: GR on the indigo-to-cyan gradient.
+- Images use `next/image` with `unoptimized` for the static GitHub Pages export.

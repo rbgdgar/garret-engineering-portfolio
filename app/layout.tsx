@@ -1,12 +1,9 @@
 import type { Metadata, Viewport } from 'next';
-import { Archivo } from 'next/font/google';
+import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 
-const archivo = Archivo({
-  variable: '--font-archivo',
-  subsets: ['latin'],
-  axes: ['wdth'],
-});
+const geist = Geist({ variable: '--font-geist', subsets: ['latin'] });
+const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] });
 
 const title = 'Garret Rebagoda: Platform & Software Engineer';
 const description =
@@ -20,7 +17,7 @@ export const metadata: Metadata = {
     title,
     description,
     type: 'website',
-    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'GR-1 datasheet: Garret Rebagoda, Platform & Software Engineer' }],
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Garret Rebagoda, Platform & Software Engineer' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -31,7 +28,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#eef0f3',
+  themeColor: '#0b0b0f',
 };
 
 export default function RootLayout({
@@ -41,7 +38,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${archivo.variable} antialiased`}>{children}</body>
+      <body className={`${geist.variable} ${geistMono.variable} antialiased`}>{children}</body>
     </html>
   );
 }

@@ -32,7 +32,9 @@ An engineer who works where software meets infrastructure, and who shows it with
 ## Brand Commitments
 
 - Name: Garret Rebagoda. Monogram GR.
-- The portfolio has its own identity, separate from NEXUS's card-catalog world; NEXUS appears inside it as the featured case study (confirmed 2026-11-12).
+- The portfolio has its own identity; NEXUS appears inside it as the featured case study (confirmed 2026-11-12).
+
+- Visual direction pinned by the user on 2026-11-12, replacing the earlier metaphor-led designs: a bold, dark, modern tech look in the vein of Linear, Vercel, and Raycast. User feedback on the previous round: "Too plain / not bold enough", "Concept feels gimmicky", "Looks like it was behind time". No retro or physical-object metaphors.
 
 ## Evidence on Hand
 
