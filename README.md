@@ -1,6 +1,6 @@
 # Garret Rebagoda Engineering Portfolio
 
-A recruiter-facing portfolio centered on the NEXUS local-first AI assistant and Garret's platform, cloud, integration, DevOps, automation, and Golden Leaf AI work.
+A recruiter-facing portfolio designed as a component datasheet (GR-1), centered on the NEXUS local-first AI assistant and Garret's platform, cloud, integration, DevOps, and automation work. See DESIGN.md for the design system.
 
 ## Local use
 
