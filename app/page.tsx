@@ -22,6 +22,7 @@ const providers = ['Gemini', 'OpenRouter', 'Groq', 'OpenAI-compatible', 'Ollama'
 const cases = [
   {
     id: 'ai-native-platform',
+    deck: '/Garret-Rebagoda-AI-Native-Platform-Blueprint.pdf',
     title: 'AI-native integration and API platform blueprint',
     body: 'A target-state design exercise for a fictional airline moving off a tightly coupled ESB. Agent-ready APIs, governed events on the existing brokers, zero-trust identity for users, services, and agents, and one Kubernetes contract on-premises and in two clouds. Presented as a 15-slide architecture review built around one disrupted morning, ending in a 90-day pilot and a rule for when to scale.',
     chain: ['Delay event', 'Scoped agent', 'Token exchange', 'Agent gateway', 'Rebook API', 'One trace'],
@@ -277,6 +278,11 @@ export default function Home() {
                     <ol className="flow" aria-label="Flow">
                       {item.chain.map((stage) => <li key={stage}>{stage}</li>)}
                     </ol>
+                    {'deck' in item && (
+                      <p className="case-actions">
+                        <a href={item.deck} download className="btn btn-ghost btn-sm">Download the deck (PDF, 15 slides) <DownloadGlyph /></a>
+                      </p>
+                    )}
                     {item.id === 'multi-cloud' && (
                       <div className="table-scroll">
                         <table className="cloud-table">

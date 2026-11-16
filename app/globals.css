@@ -602,6 +602,10 @@ a {
   letter-spacing: -0.02em;
 }
 
+.case-main > .case-actions {
+  margin-top: 20px;
+}
+
 .case-main > p {
   max-width: 65ch;
   margin-top: 12px;
