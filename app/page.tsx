@@ -21,6 +21,13 @@ const providers = ['Gemini', 'OpenRouter', 'Groq', 'OpenAI-compatible', 'Ollama'
 
 const cases = [
   {
+    id: 'ai-native-platform',
+    title: 'AI-native integration and API platform blueprint',
+    body: 'A target-state design exercise for a fictional airline moving off a tightly coupled ESB. Agent-ready APIs, governed events on the existing brokers, zero-trust identity for users, services, and agents, and one Kubernetes contract on-premises and in two clouds. Presented as a 15-slide architecture review built around one disrupted morning, ending in a 90-day pilot and a rule for when to scale.',
+    chain: ['Delay event', 'Scoped agent', 'Token exchange', 'Agent gateway', 'Rebook API', 'One trace'],
+    outcomes: ['Contract-first OpenAPI with agent metadata', 'OAuth 2.0 token exchange and policy as code', 'Outbox, replay, and dead-letter handling', 'Strangler-fig migration with dual run and rollback'],
+  },
+  {
     id: 'multi-cloud',
     title: 'Multi-cloud production platforms',
     body: 'Grounded in AWS production platform work, with equivalent patterns mapped across Azure, Google Cloud, and Oracle Cloud: secure traffic management, dependable delivery, managed data, observability, and day-two operations, without provider lock-in.',

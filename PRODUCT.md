@@ -25,7 +25,7 @@ An engineer who works where software meets infrastructure, and who shows it with
 
 ## Capabilities and Constraints
 
-- Content sections: profile, NEXUS case study, sanitized selected work (multi-cloud platforms, enterprise integration, Kubernetes and DevOps), toolkit, engineering principles, experience, contact.
+- Content sections: profile, NEXUS case study, sanitized selected work (AI-native integration and API platform blueprint, multi-cloud platforms, enterprise integration, Kubernetes and DevOps), toolkit, engineering principles, experience, contact.
 - Golden Leaf AI Company: removed from the site for now (confirmed 2026-11-12) until a mission, website, and logo exist.
 - Sanitized case studies: no client or employer names, credentials, production data, or unverified metrics.
 
